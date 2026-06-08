@@ -1,4 +1,4 @@
-tester.tfvars
+*.tfvars
 .env
 .terraform.lock.hcl
 .terraform/*

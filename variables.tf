@@ -60,3 +60,9 @@ variable "valkey_version" {
   type        = string
   default     = "VALKEY_9_0"
 }
+
+variable "valkey_mode" {
+  description = "Enable or disable CLUSTER mode - default is enabled"
+  type        = string
+  default     = "CLUSTER"
+}

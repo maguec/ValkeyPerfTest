@@ -34,7 +34,7 @@ resource "google_memorystore_instance" "valkey" {
   }
   engine_version              = var.valkey_version
   deletion_protection_enabled = false
-  mode                        = "CLUSTER"
+  mode                        = var.valkey_mode
   persistence_config {
     mode = "RDB"
     rdb_config {
