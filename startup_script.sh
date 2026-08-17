@@ -22,7 +22,7 @@ rm -rf  /root/.local/bin 2>/dev/null || true
 
 # Run this after as it takes time
 apt-get update
-apt-get install -y make valkey-tools libevent-openssl-2.1-7t64 libevent-2.1-7t64 btop
+apt-get install -y make valkey-tools libevent-openssl-2.1-7t64 libevent-2.1-7t64 btop git
 
 
 # Remove and update gcloud
