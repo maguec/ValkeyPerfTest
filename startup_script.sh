@@ -9,10 +9,6 @@ echo "# Increase open files for running memtier_benchmark" >> /etc/security/limi
 echo "* soft nofile 65535" >> /etc/security/limits.conf
 echo "* hard nofile 65535" >> /etc/security/limits.conf
 
-# Run this after as it takes time
-apt-get update
-apt-get install -y make valkey-tools libevent-openssl-2.1-7t64 libevent-2.1-7t64 btop
-
 # install memtier_benchmark
 cd /tmp
 wget https://github.com/redis/memtier_benchmark/releases/download/2.2.1/memtier-benchmark_2.2.1.noble_amd64.deb
@@ -23,3 +19,17 @@ dpkg -i memtier-benchmark_2.2.1.noble_amd64.deb
 /usr/bin/cp /root/.local/bin/uv /usr/local/bin/uv
 /bin/chmod 755 /usr/local/bin/uv
 rm -rf  /root/.local/bin 2>/dev/null || true
+
+# Run this after as it takes time
+apt-get update
+apt-get install -y make valkey-tools libevent-openssl-2.1-7t64 libevent-2.1-7t64 btop
+
+
+# Remove and update gcloud
+snap remove google-cloud-cli
+
+cd /tmp
+curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
+tar -xf google-cloud-cli-linux-x86_64.tar.gz
+chgrp -R ubuntu /tmp/google-cloud-sdk/
+find /tmp/google-cloud-sdk/ -type d -exec chmod g+w {} \;
