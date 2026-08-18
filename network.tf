@@ -19,7 +19,7 @@ resource "google_compute_firewall" "full_access_for_user" {
 
   allow {
     protocol = "tcp"
-    ports    = ["22", "8000", "6379"] # Added 6379 for Redis/Valkey access
+    ports    = ["22", "8000", "6379", "8080", "5000"] # Added 6379 for Redis/Valkey access
   }
 
   source_ranges = ["0.0.0.0/0"]
