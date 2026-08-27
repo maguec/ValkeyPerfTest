@@ -58,7 +58,7 @@ variable "replica_count" {
 variable "valkey_version" {
   description = "The version of valkey to use"
   type        = string
-  default     = "VALKEY_9_0"
+  default     = "VALKEY_9_1"
 }
 
 variable "valkey_mode" {

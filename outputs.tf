@@ -9,3 +9,7 @@ output "valkey" {
 output "redis" {
   value = local.redis_ip
 }
+
+output "url" {
+  value = "http://${google_compute_address.static.address}:8080"
+}
