@@ -49,7 +49,7 @@ resource "google_memorystore_instance" "valkey" {
     }
   }
   depends_on = [
-    google_network_connectivity_service_connection_policy.psc-redis
+    google_network_connectivity_service_connection_policy.psc-valkey
   ]
 
 }
