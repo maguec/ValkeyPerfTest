@@ -17,6 +17,7 @@ resource "google_compute_instance" "vm" {
       redis_ip : local.redis_ip
       memorystore_ip : local.valkey_ip
       valkey_token : local.valkey_token
+      valkey_ca_cert : local.valkey_ca_cert
       region : join("-", slice(split("-", var.gcp_zone), 0, 2)),
     },
   )

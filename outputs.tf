@@ -11,6 +11,10 @@ output "valkey_token" {
   sensitive = true
 }
 
+output "valkey_cli_command" {
+  value = local.valkey_cli_command
+}
+
 output "redis" {
   value = local.redis_ip
 }

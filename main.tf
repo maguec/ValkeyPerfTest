@@ -22,6 +22,14 @@ locals {
   redis_ip            = var.enable_redis ? google_redis_cluster.redis[0].discovery_endpoints[0].address : "127.0.0.1"
   valkey_ip           = var.enable_valkey ? google_memorystore_instance.valkey[0].endpoints[0].connections[0].psc_auto_connection[0].ip_address : "127.0.0.1"
   valkey_token        = var.enable_valkey && var.valkey_auth_mode ? jsondecode(data.http.valkey_auth_token[0].response_body).authTokens[0].token : ""
+  valkey_ca_cert      = var.enable_valkey && var.valkey_node_transit ? join("\n", flatten([for ca in google_memorystore_instance.valkey[0].managed_server_ca[0].ca_certs : ca.certificates])) : ""
+  valkey_cli_command = var.enable_valkey ? join(" ", compact([
+    "valkey-cli",
+    "-h $GOOGLE_VALKEY_IP",
+    var.valkey_mode == "CLUSTER" ? "-c" : "",
+    var.valkey_auth_mode ? "-a $GOOGLE_VALKEY_TOKEN" : "",
+    var.valkey_node_transit ? "--tls --cacert $GOOGLE_VALKEY_CA_CERT" : "",
+  ])) : null
 }
 
 resource "google_project_service" "servicenetworking" {
