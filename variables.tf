@@ -66,3 +66,21 @@ variable "valkey_mode" {
   type        = string
   default     = "CLUSTER"
 }
+
+variable "valkey_node_type" {
+  description = "The size of valkey nodes to use"
+  type        = string
+  default     = "STANDARD_SMALL"
+}
+
+variable "valkey_node_transit" {
+  description = "Enable or disable TLS for the Valkey cluster"
+  type        = bool
+  default     = false
+}
+
+variable "valkey_auth_mode" {
+  description = "Enable or disable token AUTH for the Valkey cluster"
+  type        = bool
+  default     = false
+}

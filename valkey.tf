@@ -11,9 +11,9 @@ resource "google_memorystore_instance" "valkey" {
   }
   location                = join("-", slice(split("-", var.gcp_zone), 0, 2))
   replica_count           = var.replica_count
-  node_type               = "STANDARD_SMALL"
-  transit_encryption_mode = "TRANSIT_ENCRYPTION_DISABLED"
-  authorization_mode      = "AUTH_DISABLED"
+  node_type               = var.valkey_node_type
+  transit_encryption_mode = local.valkey_node_transit
+  authorization_mode      = local.valkey_auth_mode
   engine_configs = {
     maxmemory-policy = "volatile-ttl"
   }
