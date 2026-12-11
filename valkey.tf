@@ -18,17 +18,20 @@ resource "google_memorystore_instance" "valkey" {
     maxmemory-policy = "volatile-ttl"
   }
   zone_distribution_config {
-    mode = "SINGLE_ZONE"
-    zone = var.gcp_zone
+    mode = local.valkey_zone_mode
+    zone = var.valkey_single_zone ? var.gcp_zone : null
   }
-  maintenance_policy {
-    weekly_maintenance_window {
-      day = "MONDAY"
-      start_time {
-        hours   = 1
-        minutes = 0
-        seconds = 0
-        nanos   = 0
+  dynamic "maintenance_policy" {
+    for_each = var.valkey_enable_maintenance ? [1] : []
+    content {
+      weekly_maintenance_window {
+        day = "MONDAY"
+        start_time {
+          hours   = 1
+          minutes = 0
+          seconds = 0
+          nanos   = 0
+        }
       }
     }
   }
@@ -36,10 +39,13 @@ resource "google_memorystore_instance" "valkey" {
   deletion_protection_enabled = false
   mode                        = var.valkey_mode
   persistence_config {
-    mode = "RDB"
-    rdb_config {
-      rdb_snapshot_period     = "ONE_HOUR"
-      rdb_snapshot_start_time = "2024-10-02T15:01:23Z"
+    mode = var.valkey_enable_rdb ? "RDB" : "DISABLED"
+    dynamic "rdb_config" {
+      for_each = var.valkey_enable_rdb ? [1] : []
+      content {
+        rdb_snapshot_period     = "ONE_HOUR"
+        rdb_snapshot_start_time = "2024-10-02T15:01:23Z"
+      }
     }
   }
   depends_on = [

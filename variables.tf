@@ -84,3 +84,21 @@ variable "valkey_auth_mode" {
   type        = bool
   default     = false
 }
+
+variable "valkey_single_zone" {
+  description = "Deploy Valkey in SINGLE_ZONE (true) or MULTI_ZONE (false)"
+  type        = bool
+  default     = true
+}
+
+variable "valkey_enable_rdb" {
+  description = "Enable or disable RDB persistence for the Valkey cluster"
+  type        = bool
+  default     = true
+}
+
+variable "valkey_enable_maintenance" {
+  description = "Enable or disable the weekly maintenance policy for the Valkey cluster"
+  type        = bool
+  default     = true
+}

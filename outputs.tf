@@ -6,6 +6,11 @@ output "valkey" {
   value = local.valkey_ip
 }
 
+output "valkey_token" {
+  value     = local.valkey_token != "" ? local.valkey_token : null
+  sensitive = true
+}
+
 output "redis" {
   value = local.redis_ip
 }
